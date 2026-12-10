@@ -196,7 +196,9 @@ jobs:
           git log --format=%B "$FIRST..$LAST" >> prompt.txt
 
       - name: Install GitHub Copilot CLI
-        run: npm install -g @github/copilot
+        run: |
+          npm install -g @github/copilot
+          echo "$(npm prefix -g)" >> "$GITHUB_PATH"
 
       - name: Ask the AI
         id: ai
