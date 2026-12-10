@@ -75,7 +75,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-      models: read
       copilot-requests: write
     # ----- UNCOMMENT TO HERE -----
     #
@@ -219,11 +218,11 @@ jobs:
         continue-on-error: true
         uses: actions/ai-inference@v3
         with:
-          model: gpt-4.1
+          model: auto
           prompt-file: prompt.txt
           copilot-cli-path: ${{ steps.install-copilot.outputs.path }}
         env:
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
       # ----- UNCOMMENT TO HERE -----
       #------------------------------------------------------------------------
 
