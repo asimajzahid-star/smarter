@@ -199,6 +199,7 @@ jobs:
 
       - name: Install GitHub Copilot CLI
         id: install-copilot
+        if: ${{ failure() && steps.lint.outcome == 'failure' }}
         run: |
           npm install -g @github/copilot
           NPM_GLOBAL_BIN="$(npm prefix -g)/bin"
