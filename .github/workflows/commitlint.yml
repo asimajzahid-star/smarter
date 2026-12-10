@@ -196,14 +196,18 @@ jobs:
           echo "" >> prompt.txt
           git log --format=%B "$FIRST..$LAST" >> prompt.txt
 
+      - name: Install GitHub Copilot CLI
+        run: npm install -g @github/copilot
       - name: Ask the AI
         id: ai
         if: ${{ failure() && steps.lint.outcome == 'failure' }}
         continue-on-error: true
         uses: actions/ai-inference@v1
         with:
-          model: openai/gpt-4.1-mini
+          model: gpt-4.1
           prompt-file: prompt.txt
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_PAT }}
       # ----- UNCOMMENT TO HERE -----
       #------------------------------------------------------------------------
 
